@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b6e6e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الهواري">
+<title>مركز الهواري للعلاج الطبيعي والتغذية العلاجية</title>
+<style>
+:root{--bg:#eef3f2;--surf:#fff;--ink:#12292e;--mut:#587176;--line:#d3dedc;--acc:#0b6e6e;--accink:#fff;--okb:#dff1e0;--ok:#1d6b2a;--wb:#fff3c4;--w:#7a5b00;--ob:#ffe0c2;--o:#9a4300;--rb:#fbd5d1;--r:#9b1c14;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1e;--surf:#172a2e;--ink:#e6f0ef;--mut:#93a9ad;--line:#2a4044;--acc:#4fc3c3;--accink:#06262a;--okb:#1d3a21;--ok:#8fd89a;--wb:#3d3410;--w:#f0d36a;--ob:#4a2a10;--o:#ffb77a;--rb:#4a1a17;--r:#ff9d94}}
+:root[data-theme="dark"]{--bg:#0f1b1e;--surf:#172a2e;--ink:#e6f0ef;--mut:#93a9ad;--line:#2a4044;--acc:#4fc3c3;--accink:#06262a;--okb:#1d3a21;--ok:#8fd89a;--wb:#3d3410;--w:#f0d36a;--ob:#4a2a10;--o:#ffb77a;--rb:#4a1a17;--r:#ff9d94}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+form{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend,label.l{font-size:14px;color:var(--mut);margin-bottom:6px;display:block;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg input{position:absolute;opacity:0}
+.seg label{text-align:center;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer}
+.seg input:checked+label{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.seg input:focus-visible+label,button:focus-visible,input[type=number]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+input[type=number]{width:100%;font:inherit;font-size:18px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:center;direction:ltr}
+.btns{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:6px}
+button{font:inherit;font-weight:700;padding:13px;border-radius:10px;border:1.5px solid var(--acc);cursor:pointer}
+.go{background:var(--acc);color:var(--accink)}
+.clr{background:transparent;color:var(--acc)}
+#err{color:var(--r);font-size:14px;min-height:20px;margin:8px 0 0}
+#out{margin-top:18px}
+.sum{border-radius:12px;padding:14px;margin-bottom:14px;font-weight:600}
+.sum ul{margin:6px 0 0;padding-inline-start:20px;font-weight:500}
+.lv0{background:var(--okb);color:var(--ok)}.lv1{background:var(--wb);color:var(--w)}.lv2{background:var(--ob);color:var(--o)}.lv3{background:var(--rb);color:var(--r)}
+.ind{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.top small{display:block;color:var(--mut);font-size:12px;direction:ltr;text-align:right}
+.tag{font-size:13px;font-weight:700;border-radius:20px;padding:3px 11px;white-space:nowrap}
+.nums{display:flex;justify-content:space-between;gap:6px;margin:10px 0 14px;font-size:13px;color:var(--mut)}
+.nums b{display:block;color:var(--ink);font-size:17px}
+.ruler{position:relative;height:10px;border-radius:5px;direction:ltr;background:linear-gradient(to right,#e57368 0 12.5%,#f0a55c 12.5% 25%,#7dc383 25% 75%,#f0a55c 75% 87.5%,#e57368 87.5% 100%)}
+.ruler i{position:absolute;top:-5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink);border:3px solid var(--surf)}
+.ticks{position:relative;height:18px;margin-top:8px;direction:ltr;font-size:11px;color:var(--mut)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+h2{font-size:17px;margin:22px 0 8px}
+.tw{overflow-x:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:430px;font-size:14px}
+th,td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:12px}
+td:first-child,th:first-child{text-align:start;padding-inline-start:12px}
+tr:last-child td{border-bottom:0}
+td.me{font-weight:700}
+.hw{margin-top:12px;border:1.5px dashed var(--acc);border-radius:12px;padding:12px;font-size:15px}
+.note{color:var(--mut);font-size:12.5px;margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button{padding:7px 12px;font-size:13px;background:transparent;color:var(--acc)}
+.tabs button.on{background:var(--acc);color:var(--accink)}
+.cv{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:8px}
+svg{display:block;width:100%;height:auto;direction:ltr}
+svg text{fill:var(--mut);font-size:9px}
+.ax{stroke:var(--line);stroke-width:.6}.pl{stroke:var(--ink);fill:none;stroke-width:1.5}.pt{fill:var(--ink);stroke:var(--surf);stroke-width:2}
+.sv{margin-top:12px}.sv button{width:100%}
+.kid{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.kid button{padding:6px 12px;font-size:13px;background:transparent;color:var(--acc)}.kid .del{color:var(--r);border-color:var(--r)}
+.v[hidden],.lk[hidden]{display:none}
+.dl{display:inline-block;border-radius:6px;padding:0 5px;font-size:11px;font-weight:600}
+.lk{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.lkb{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px;width:100%;max-width:340px;text-align:center}.lkb h2{margin-top:0}
+.bk{background:transparent;color:var(--acc);border:0;padding:6px 0;font-weight:600;cursor:pointer;margin-bottom:8px}
+.hero{background:var(--acc);color:var(--accink);border-radius:16px;padding:26px 18px;text-align:center;margin-bottom:16px}
+.hero h1{font-size:23px;line-height:1.5;margin:6px 0}.hero .sub{color:inherit;opacity:.85;margin:0}
+.big{display:block;width:100%;text-align:start;background:var(--surf);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.big b{display:block;font-size:18px;color:var(--acc)}.big span{font-size:13.5px;color:var(--mut);font-weight:500}
+.cg{display:grid;gap:8px}.cg canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+select{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+details{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}summary{font-weight:700;cursor:pointer}
+.chk label{display:block;font-size:14px;margin:4px 0}form{margin-bottom:12px}
+.lbl{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<section class="v" id="v-home"><div class="hero"><h1>مركز الهواري للعلاج الطبيعي والتغذية العلاجية</h1><p class="sub">تقييم الحالات، حساب السعرات، متابعة InBody، وتقارير للمريض</p></div><button class="big" data-go="cases"><b>حالات التغذية العلاجية</b><span>تسجيل الحالات، BMR وTDEE، خطة النزول أو الزيادة، مقارنة InBody، وتقرير PDF</span></button><button class="big" data-go="growth"><b>حاسبة نمو الأطفال</b><span>منحنيات WHO من الولادة لحد 19 سنة</span></button><button class="big" type="button" id="pinb"><b>قفل الأبلكيشن بكود</b><span id="pins">غير مفعّل</span></button><form id="pf" hidden><label class="l" for="pn">كود جديد (4 إلى 8 أرقام)</label><input type="password" id="pn" class="lbl" inputmode="numeric" maxlength="8" autocomplete="new-password"><div class="g2" style="margin-top:10px"><button type="submit" class="go">حفظ الكود</button><button type="button" class="clr" id="pd">إلغاء القفل</button></div><p id="pm" class="note" role="alert" style="min-height:18px"></p><p class="note">القفل بيمنع فتح الأبلكيشن بس، ومش تشفير للبيانات. لو نسيت الكود هتحتاج تمسح بيانات المتصفح وتضيع الحالات، فاعمل نسخة احتياطية.</p></form></section>
+<section class="v" id="v-growth" hidden><button class="bk" data-go="home">‹ الرئيسية</button>
+<h1>حاسبة نمو الأطفال</h1>
+<p class="sub">اكتب السن والوزن والطول، وهتطلع حالة النمو والقياسات المناسبة للطفل (معايير WHO).</p>
+<form id="f" novalidate>
+<div style="margin-bottom:14px"><label class="l" for="nm">اسم الطفل أو كود (اختياري، علشان الحفظ والمتابعة)</label><input type="text" id="nm" class="lbl" maxlength="40" autocomplete="off"></div>
+<fieldset><legend>الجنس</legend>
+<div class="seg"><input type="radio" name="sx" id="sb" value="boys" checked><label for="sb">ولد</label><input type="radio" name="sx" id="sg" value="girls"><label for="sg">بنت</label></div></fieldset>
+<div class="row"><div><label class="l" for="y">السن: سنين</label><input type="number" id="y" min="0" max="19" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="mo">شهور</label><input type="number" id="mo" min="0" max="11" inputmode="numeric" placeholder="0"></div></div>
+<div class="row"><div><label class="l" for="w">الوزن (كجم)</label><input type="number" id="w" step="0.01" inputmode="decimal"></div>
+<div><label class="l" for="h">الطول / القامة (سم)</label><input type="number" id="h" step="0.1" inputmode="decimal"></div></div>
+<div class="row"><div><label class="l" for="hc">محيط الرأس (سم) - اختياري حتى 5 سنين</label><input type="number" id="hc" step="0.1" inputmode="decimal"></div><div></div></div>
+<div class="row"><div><label class="l" for="fh">طول الأب (سم) - اختياري</label><input type="number" id="fh" step="0.1" inputmode="decimal"></div><div><label class="l" for="mh">طول الأم (سم) - اختياري</label><input type="number" id="mh" step="0.1" inputmode="decimal"></div></div>
+<div class="btns"><button type="submit" class="go">احسب</button><button type="button" class="clr" id="cl">مسح</button></div>
+<p id="err" role="alert"></p>
+</form>
+<div id="out" aria-live="polite"></div><div id="kids"></div>
+<p class="note">الأطفال المحفوظين بيتخزنوا على المتصفح ده بس ومبيتبعتوش لأي حد، فاستخدم كود أو اسم أول بدل الاسم الكامل. الحسابات تقريبية ومبنية على قيم مرجعية من WHO (2006 للأعمار حتى 5 سنين، و2007 من 5 لـ 19 سنة)، ومنحنى الوزن مقابل الطول مشتق من متوسط الطول والـ BMI. الأداة للمساعدة والتعليم ومش بديلة عن التقييم الإكلينيكي. للقرارات المهمة أكّد من WHO Anthro / AnthroPlus. قبل سنتين الطول بيتقاس بالنوم (Length)، وبعدها وقوفا (Height).</p>
+</section>
+<section class="v" id="v-cases" hidden><button class="bk" data-go="home">‹ الرئيسية</button><h1>حالات التغذية العلاجية</h1>
+<form id="nf"><div class="g2"><div><label class="l" for="nn">اسم الحالة أو كود</label><input type="text" id="nn" class="lbl" maxlength="40" autocomplete="off"></div><div><label class="l" for="ns">الجنس</label><select id="ns"><option value="boys">ذكر</option><option value="girls">أنثى</option></select></div></div><button type="submit" class="go" style="width:100%">إضافة حالة</button><p id="cm" class="note" role="alert" style="min-height:18px"></p></form>
+<label class="l" for="qs">بحث</label><input type="text" id="qs" class="lbl" style="margin-bottom:12px"><div id="cls"></div>
+<h2>نسخة احتياطية</h2><div class="g2"><button type="button" class="clr" id="bx">حفظ نسخة (ملف)</button><button type="button" class="clr" id="bi">استرجاع نسخة</button></div><input type="file" id="bf" accept=".json,application/json" hidden></section>
+<section class="v" id="v-case" hidden><button class="bk" data-go="cases">‹ الحالات</button><h1 id="ct"></h1>
+<div class="chk"><label><input type="checkbox" id="flp"> حامل أو مرضعة</label><label><input type="checkbox" id="flc"> مرض مزمن أو أدوية (سكر، كلى، قلب، كبد)</label><label><input type="checkbox" id="fle"> اضطراب أكل</label></div>
+<form id="vf"><h2 style="margin-top:0">قياس جديد</h2>
+<div class="g2"><div><label class="l" for="cy">السن: سنين</label><input type="number" id="cy" min="0" max="90" inputmode="numeric"></div><div><label class="l" for="cm2">شهور</label><input type="number" id="cm2" min="0" max="11" inputmode="numeric"></div></div>
+<div class="g2"><div><label class="l" for="ch">الطول (سم)</label><input type="number" id="ch" step="0.1" inputmode="decimal"></div><div><label class="l" for="cw">الوزن (كجم)</label><input type="number" id="cw" step="0.01" inputmode="decimal"></div></div>
+<div style="margin-bottom:10px"><label class="l" for="cact">مستوى النشاط</label><select id="cact"><option value="1.2">خامل (قعاد أو شغل مكتبي)</option><option value="1.375">نشاط خفيف (1-3 أيام تمرين)</option><option value="1.55">متوسط (3-5 أيام)</option><option value="1.725">نشيط (6-7 أيام)</option><option value="1.9">نشيط جدا (شغل بدني أو تمرين مكثف)</option></select></div>
+<div style="margin-bottom:10px"><label class="l" for="cst">عامل الضغط (حالات مرضية، اختياري)</label><select id="cst"><option value="1">بدون</option><option value="1.1">جراحة بسيطة أو عدوى خفيفة</option><option value="1.2">جراحة كبيرة أو إصابة</option><option value="1.3">عدوى شديدة أو حروق</option></select></div>
+<div class="g2"><div><label class="l" for="ctg">الوزن المستهدف (كجم)</label><input type="number" id="ctg" step="0.1" inputmode="decimal"></div><div><label class="l" for="crt">المعدل (كجم/أسبوع)</label><select id="crt"><option value="0.25">0.25</option><option value="0.5" selected>0.5</option><option value="0.75">0.75</option></select></div></div>
+<div style="margin-bottom:10px"><label class="l" for="cfu">موعد المتابعة الجاية (اختياري)</label><input type="date" id="cfu" class="lbl"></div>
+<details><summary>صورة وقياسات InBody (اختياري)</summary><div style="margin-top:10px"><input type="file" id="ibf" accept="image/*"><button type="button" class="clr" id="ibr" style="width:100%;margin-top:8px">اقرأ الأرقام من الصورة</button><div id="ibp"></div><div class="g2" id="ibg" style="margin-top:10px"></div></div></details>
+<button type="submit" class="go" style="width:100%">احسب واحفظ القياس</button><p id="vm" class="note" role="alert" style="min-height:18px"></p></form>
+<div id="cres"></div></section>
+</main>
+<div class="lk" id="lock" hidden><div class="lkb"><h2>مركز الهواري</h2><p>اكتب كود القفل</p><input type="password" id="lkp" class="lbl" inputmode="numeric" maxlength="8" autocomplete="off" style="text-align:center"><button type="button" class="go" id="lkb" style="width:100%;margin-top:10px">فتح</button><p id="lkm" class="note" role="alert"></p></div></div>
+<script>
+const MA=[0,1,2,3,4,5,6,9,12,18,24,36,48,60,72,84,96,108,120,132,144,156,168,180,192,204,216,228];
+const D={"boys":{"hM":[49.9,54.7,58.4,61.4,63.9,65.9,67.6,72.0,75.7,82.3,87.4,96.1,103.3,110.0,116.0,121.7,127.3,132.6,137.8,143.1,149.1,156.0,163.2,169.0,172.9,175.2,176.5,176.8],"hS":[1.9,1.95,2.0,2.05,2.1,2.1,2.15,2.3,2.4,2.7,3.0,3.65,4.1,4.6,4.9,5.2,5.4,5.6,5.7,5.8,6.2,6.9,7.0,6.8,6.6,6.4,6.3,6.3],"cM":[34.5,37.3,39.1,40.5,41.6,42.6,43.3,45.0,46.1,47.4,48.3,49.5,50.2,50.7],"cS":[1.2,1.22,1.25,1.25,1.28,1.3,1.3,1.32,1.35,1.37,1.38,1.42,1.45,1.5],"wM":[3.35,4.47,5.57,6.38,7.0,7.51,7.93,8.95,9.65,10.9,12.15,14.3,16.3,18.3,20.5,22.9,25.4,28.1,31.2],"wL":[0.35,0.23,0.2,0.17,0.15,0.14,0.13,0.08,0.04,-0.02,-0.1,-0.2,-0.28,-0.35,-0.45,-0.52,-0.58,-0.62,-0.7],"wS":[0.146,0.137,0.128,0.1245,0.121,0.1185,0.1175,0.1135,0.111,0.1145,0.1175,0.1235,0.13,0.14,0.146,0.15,0.154,0.157,0.16],"bM":[13.4,14.9,16.3,16.9,17.2,17.3,17.3,17.2,16.9,16.4,16.0,15.7,15.5,15.3,15.3,15.5,15.8,16.1,16.5,17.0,17.6,18.3,19.1,19.9,20.6,21.2,21.7,22.0],"bL":[-0.31,-0.31,-0.32,-0.33,-0.34,-0.35,-0.36,-0.4,-0.45,-0.5,-0.55,-0.65,-0.8,-0.95,-1.05,-1.15,-1.25,-1.35,-1.4,-1.5,-1.55,-1.6,-1.6,-1.6,-1.5,-1.4,-1.3,-1.2],"bS":[0.0956,0.093,0.088,0.085,0.082,0.08,0.0785,0.0765,0.0765,0.0765,0.0785,0.0805,0.0815,0.082,0.085,0.091,0.098,0.105,0.11,0.113,0.113,0.111,0.108,0.108,0.115,0.122,0.127,0.13]},"girls":{"hM":[49.1,53.7,57.1,59.8,62.1,64.0,65.7,70.1,74.0,80.7,86.0,95.1,102.7,109.4,115.1,120.8,126.6,132.5,138.6,144.8,151.2,156.4,159.8,161.7,162.5,162.9,163.1,163.2],"hS":[1.85,1.95,2.0,2.05,2.1,2.15,2.2,2.3,2.4,2.7,3.0,3.5,3.95,4.35,4.8,5.1,5.4,5.8,6.1,6.3,6.3,6.0,5.8,5.7,5.7,5.7,5.7,5.7],"cM":[33.9,36.5,38.3,39.5,40.6,41.5,42.2,43.8,44.9,46.2,47.2,48.5,49.3,49.9],"cS":[1.2,1.2,1.22,1.23,1.25,1.27,1.28,1.3,1.3,1.33,1.35,1.4,1.43,1.45],"wM":[3.23,4.19,5.13,5.85,6.42,6.9,7.3,8.2,8.95,10.2,11.5,13.9,16.1,18.2,20.2,22.4,25.0,28.2,31.9],"wL":[0.38,0.17,0.1,0.08,0.07,0.07,0.07,0.0,-0.04,-0.1,-0.17,-0.25,-0.35,-0.45,-0.55,-0.62,-0.68,-0.72,-0.75],"wS":[0.142,0.134,0.128,0.1245,0.122,0.12,0.1185,0.1195,0.1225,0.1235,0.124,0.128,0.134,0.145,0.152,0.158,0.164,0.17,0.175],"bM":[13.3,14.6,15.8,16.4,16.7,16.8,16.8,16.7,16.4,16.0,15.7,15.4,15.2,15.2,15.2,15.4,15.7,16.1,16.6,17.2,17.9,18.6,19.2,19.7,20.3,20.8,21.2,21.5],"bL":[-0.38,-0.36,-0.36,-0.37,-0.38,-0.39,-0.4,-0.45,-0.5,-0.55,-0.6,-0.7,-0.85,-1.0,-1.05,-1.1,-1.1,-1.1,-1.1,-1.15,-1.2,-1.25,-1.3,-1.3,-1.25,-1.2,-1.2,-1.2],"bS":[0.092,0.0905,0.089,0.087,0.086,0.085,0.0845,0.084,0.0845,0.085,0.087,0.0895,0.0925,0.095,0.1,0.108,0.115,0.121,0.125,0.125,0.122,0.119,0.116,0.118,0.124,0.128,0.132,0.136]}};
+const SX=[45,55,65,75,85,95,110,120],SS={boys:[.092,.088,.082,.079,.079,.082,.088,.092],girls:[.094,.090,.085,.082,.082,.085,.091,.095]},SL={boys:-.35,girls:-.38};
+const lin=(xs,ys,x)=>{const n=xs.length;if(x<=xs[0])return ys[0];if(x>=xs[n-1])return ys[n-1];let i=1;while(xs[i]<x)i++;return ys[i-1]+(x-xs[i-1])/(xs[i]-xs[i-1])*(ys[i]-ys[i-1])};
+const P=(s,k,m)=>{const a=D[s][k];return lin(MA.slice(0,a.length),a,m)};
+const WF={};
+for(const s of ['boys','girls']){const hh=[],ww=[];for(let t=0;t<=96;t+=.25){const h=P(s,'hM',t);hh.push(h);ww.push(P(s,'bM',t)*(h/100)**2)}WF[s]={hh,ww,p:Math.log(ww[4]/ww[0])/Math.log(hh[4]/hh[0])}}
+const wflM=(s,h)=>{const o=WF[s];return h<=o.hh[0]?o.ww[0]*(h/o.hh[0])**o.p:lin(o.hh,o.ww,h)};
+const param=(s,t,m)=>{
+ if(t==='h'||t==='c'){const M=P(s,t+'M',m);return{L:1,M,S:P(s,t+'S',m)/M}}
+ if(t==='f')return{L:SL[s],M:wflM(s,m),S:lin(SX,SS[s],m)};
+ return{L:P(s,t+'L',m),M:P(s,t+'M',m),S:P(s,t+'S',m)}};
+const Zs=(x,p)=>((x/p.M)**p.L-1)/(p.L*p.S);
+const V=(z,p)=>p.M*(1+p.L*p.S*z)**(1/p.L);
+const cdf=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),q=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-q:q};
+const pc=z=>{const p=cdf(z)*100;return p<.1?'أقل من 0.1':p>99.9?'أكتر من 99.9':(p<1||p>99)?p.toFixed(1):String(Math.round(p))};
+const C={
+ hfa:z=>z<-3?['قصر قامة شديد',3]:z<-2?['قصر قامة (Stunting)',2]:z>3?['طويل جدا',2]:z>2?['طويل',1]:['طبيعي',0],
+ wfa:z=>z<-3?['نقص وزن شديد',3]:z<-2?['نقص وزن',2]:z>2?['وزن مرتفع - قيّم بالـ BMI',1]:['طبيعي',0],
+ b5:z=>z<-3?['هزال شديد',3]:z<-2?['هزال (Wasting)',2]:z>3?['سمنة (Obese)',3]:z>2?['زيادة وزن',2]:z>1?['خطر زيادة الوزن',1]:['طبيعي',0],
+ b19:z=>z<-3?['نحافة شديدة',3]:z<-2?['نحافة (Thinness)',2]:z>2?['سمنة (Obesity)',3]:z>1?['زيادة وزن',2]:['طبيعي',0],
+ hc:z=>z<-3?['صغر شديد بمحيط الرأس',3]:z<-2?['صغر محيط الرأس',2]:z>3?['كبر شديد بمحيط الرأس',3]:z>2?['كبر محيط الرأس',2]:['طبيعي',0]};
+const $=id=>document.getElementById(id);
+const f1=(v,d=1)=>v.toFixed(d);
+const sg=z=>(z>0?'+':z<0?'-':'')+Math.abs(z).toFixed(2);
+function go(e){
+ e.preventDefault();
+ const s=document.querySelector('input[name=sx]:checked').value;
+ const y=+$('y').value||0,mo=+$('mo').value||0,w=parseFloat($('w').value),h=parseFloat($('h').value),hc=parseFloat($('hc').value),m=y*12+mo,er=$('err');
+ er.textContent='';$('out').innerHTML='';
+ if(!(w>0)||!(h>0)){er.textContent='اكتب الوزن والطول.';return}
+ if(y<0||mo<0||mo>11||m>228){er.textContent='السن لازم يكون من الولادة لحد 19 سنة، والشهور من 0 لـ 11.';return}
+ if(w<.5||w>250||h<30||h>230){er.textContent='راجع الوزن والطول: القيم خارج المدى المعقول.';return}
+ const fh=parseFloat($('fh').value),mh=parseFloat($('mh').value);
+ if((fh>0&&(fh<120||fh>230))||(mh>0&&(mh<120||mh>230))){er.textContent='راجع طول الأب أو الأم (من 120 لـ 230 سم).';return}
+ const it=[],add=(t,name,en,val,unit,p,fn)=>{const z=Zs(val,p);it.push({t,name,en,val,unit,p,z,c:fn(z)})};
+ const bmi=w/(h/100)**2,inF=m<=60&&h>=45&&h<=120;
+ if(m<=120)add('w','الوزن مقابل العمر','Weight-for-Age',w,'كجم',param(s,'w',m),C.wfa);
+ add('h','الطول مقابل العمر','Length/Height-for-Age',h,'سم',param(s,'h',m),C.hfa);
+ if(inF)add('f','الوزن مقابل الطول','Weight-for-Length/Height',w,'كجم',param(s,'f',h),C.b5);
+ add('b','مؤشر كتلة الجسم','BMI-for-Age',bmi,'',param(s,'b',m),m<=60?C.b5:C.b19);
+ if(m<=60&&hc>0)add('c','محيط الرأس','Head Circumference',hc,'سم',param(s,'c',m),C.hc);
+ TG=null;
+ if(fh>0||mh>0){TG={fh,mh,fz:fh>0?Zs(fh,param('boys','h',228)):null,mz:mh>0?Zs(mh,param('girls','h',228)):null,t:null};
+  if(fh>0&&mh>0){const t=(fh+mh+(s==='boys'?13:-13))/2,p=param(s,'h',228),hz=it.find(i=>i.t==='h').z,tz=Zs(t,p),q=tgMsg(hz,tz,m);Object.assign(TG,{t,lo:t-8.5,hi:t+8.5,z:tz,pred:V(hz,p),msg:q[0],lv:q[1]})}}
+ const bad=it.filter(i=>i.c[1]>0),odd=it.some(i=>Math.abs(i.z)>5),worst=Math.max(0,...it.map(i=>i.c[1]));
+ let H=`<div class="sum lv${worst}">${bad.length?'ملاحظات على القياسات:':'كل القياسات داخل الحدود الطبيعية.'}${bad.length?'<ul>'+bad.map(i=>`<li>${i.name}: ${i.c[0]}</li>`).join('')+'</ul>':''}${odd?'<ul><li>فيه قيمة غير معتادة (بعيدة جدا)، راجع القياس أو السن.</li></ul>':''}</div>`;
+ H+=it.map(i=>{const x=(Math.max(-4,Math.min(4,i.z))+4)/8*100;
+  return `<section class="ind"><div class="top"><div><b>${i.name}</b><small>${i.en}</small></div><span class="tag lv${i.c[1]}">${i.c[0]}</span></div>
+<div class="nums"><span>قياس الطفل<b>${f1(i.val)} ${i.unit}</b></span><span>Z-score<b dir="ltr">${sg(i.z)}</b></span><span>الترتيب المئيني<b>${pc(i.z)}</b></span></div>
+<div class="ruler"><i style="left:${x}%"></i></div><div class="ticks">${[[-3,12.5],[-2,25],[0,50],[2,75],[3,87.5]].map(a=>`<span style="left:${a[1]}%">${a[0]>0?'+':''}${a[0]}</span>`).join('')}</div></section>`}).join('');
+ const rows=it.filter(i=>'whbc'.includes(i.t)).map(i=>`<tr><td>${i.name.replace(' مقابل العمر','')}${i.unit?' ('+i.unit+')':''}</td><td>${f1(V(-2,i.p))}</td><td>${f1(V(0,i.p))}</td><td>${f1(V(2,i.p))}</td><td class="me">${f1(i.val)}</td></tr>`).join('');
+ const pw=inF?param(s,'f',h):null,pb=param(s,'b',m),k=(h/100)**2,q=pw||{L:pb.L,M:pb.M*0+pb.M,S:pb.S},sc=pw?1:k;
+ const lo=V(-2,q)*sc,hi=V(1,q)*sc,md=V(0,q)*sc;GW=[lo,hi,md];
+ H+=`<h2>القياسات المناسبة للطفل ده</h2><div class="tw"><table><tr><th>المؤشر</th><th>أقل حد (-2)</th><th>المتوسط</th><th>أعلى حد (+2)</th><th>الطفل</th></tr>${rows}</table></div>
+<div class="hw">الوزن المناسب لطول ${f1(h)} سم: من <b>${f1(lo)}</b> لـ <b>${f1(hi)}</b> كجم (المتوسط ${f1(md)} كجم)<br><span style="color:var(--mut);font-size:13px">نطاق BMI المناسب لنفس السن: من ${f1(V(-2,pb))} لـ ${f1(V(1,pb))}</span></div>`;
+ if(TG){H+='<h2>طول الوالدين والطول المتوقع</h2>'+[['الأب',TG.fh,TG.fz],['الأم',TG.mh,TG.mz]].filter(x=>x[1]>0).map(x=>`<section class="ind"><div class="top"><b>${x[0]}: ${f1(x[1])} سم</b><span style="color:var(--mut);font-size:13px">Z ${sg(x[2])} - المئيني ${pc(x[2])}</span></div><div style="height:12px"></div>${rul(x[2])}</section>`).join('')+(TG.t?`<div class="hw">الطول الوراثي المتوقع للطفل: <b>${f1(TG.t)} سم</b> (المدى ${f1(TG.lo)} - ${f1(TG.hi)})<br>لو فضل على نفس منحنى طوله الحالي: حوالي <b>${f1(TG.pred)} سم</b></div><div class="sum lv${TG.lv}" style="margin-top:12px">${TG.msg}</div><p class="note">الطول المتوقع بمعادلة Tanner: ولد = (الأب + الأم + 13) ÷ 2، وبنت = (الأب + الأم - 13) ÷ 2، بمدى 8.5 سم. تقدير إحصائي مش تنبؤ فردي، والمقارنة بمرجع WHO عند 19 سنة (تقريبي). الأفضل قياس الأبوين فعليا.</p>`:'<p class="note">اكتب طول الأب والأم الاتنين علشان يتحسب الطول المتوقع للطفل.</p>')}
+ if(m>120)H+='<p class="note">الوزن مقابل العمر متاح حتى 10 سنين فقط، استخدم الـ BMI بعد كده.</p>';
+ cur={s,m,w,h,hc:hc>0?hc:0,nm:$('nm').value.trim(),fh:fh>0?fh:0,mh:mh>0?mh:0};GR=it;
+ H+='<div class="sv"><button type="button" class="go" id="sv">احفظ القياس للمتابعة</button></div><p id="svm" class="note" style="margin-top:6px"></p><h2>الرسم على المنحنى</h2><div class="tabs" id="tb"></div><div class="cv" id="cv"></div><div id="hist"></div><button type="button" class="go" id="gpr" style="width:100%;margin-top:12px">إنشاء تقرير PDF لقياسات الطفل</button><div id="gpv"></div>';
+ $('out').innerHTML=H;$('sv').onclick=save;$('gpr').onclick=greport;tabs();draw();hist();$('out').scrollIntoView({behavior:'smooth',block:'start'});
+}
+let cur=null,tab='h',GR=[],GW=null,TG=null;
+const Z7=[-3,-2,-1,0,1,2,3],ZC=['#e57368','#f0a55c','#c9a400','#2e9a4a','#c9a400','#f0a55c','#e57368'];
+const TT={h:['الطول',228],w:['الوزن',120],b:['BMI',228],c:['محيط الرأس',60],t:['الطول المتوقع',228]};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const lds=()=>{try{return JSON.parse(localStorage.getItem('gc.kids'))||{}}catch(e){return{}}};
+const sts=o=>{try{localStorage.setItem('gc.kids',JSON.stringify(o));return true}catch(e){return false}};
+const vv=(k,v)=>k==='h'?v.h:k==='w'?v.w:k==='b'?v.w/(v.h/100)**2:v.hc;
+const ok=(k,v)=>k==='w'?v.m<=120:k==='c'?(v.m<=60&&v.hc>0):true;
+const same=(a,b)=>a.m===b.m&&a.w===b.w&&a.h===b.h;
+function pts(){const a=lds()[cur.nm],l=a&&a.s===cur.s?a.v.slice():[];if(!l.some(v=>same(v,cur)))l.push(cur);return l.sort((x,y)=>x.m-y.m)}
+function tabs(){const ks=['h','w','b','c'].filter(k=>pts().some(v=>ok(k,v)));if(TG&&TG.t)ks.push('t');if(!ks.includes(tab))tab=ks[0];$('tb').innerHTML=ks.map(k=>`<button type="button" class="${k===tab?'on':''}" data-k="${k}">${TT[k][0]}</button>`).join('')}
+function draw(){
+ const T3=tab==='t',k=T3?'h':tab,l=pts().filter(v=>ok(k,v)),s=cur.s;
+ if(!l.length){$('cv').innerHTML='';return}
+ const mx=Math.max(...l.map(v=>v.m)),xm=T3?228:Math.min(TT[k][1],[24,60,120,228].find(a=>a>=mx+6)||228);
+ const cv=[];for(let i=0;i<=48;i++){const p=param(s,k,xm*i/48);cv.push(Z7.map(z=>V(z,p)))}
+ const pv=l.map(v=>vv(k,v)).concat(T3?[TG.lo,TG.hi]:[]),lo0=Math.min(...cv.map(r=>r[0]),...pv),hi0=Math.max(...cv.map(r=>r[6]),...pv),pd=(hi0-lo0)*.04,lo=lo0-pd,hi=hi0+pd;
+ const W=360,H=240,L=36,R=28,T=10,B=24,X=m=>L+m/xm*(W-L-R),Y=v=>H-B-(v-lo)/(hi-lo)*(H-T-B),n1=v=>v.toFixed(1);
+ const path=i=>cv.map((r,j)=>(j?'L':'M')+n1(X(xm*j/48))+' '+n1(Y(r[i]))).join('');
+ let g=`<path d="${path(1)}${cv.map((r,j)=>'L'+n1(X(xm*(48-j)/48))+' '+n1(Y(cv[48-j][5]))).join('')}Z" fill="#7dc383" opacity=".28"/>`;
+ for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4;g+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${n1(Y(v))}" y2="${n1(Y(v))}"/><text x="${L-4}" y="${n1(Y(v)+3)}" text-anchor="end">${v.toFixed(hi-lo>25?0:1)}</text>`}
+ const yr=xm/12,st=yr<=2?.5:yr<=5?1:yr<=10?2:3;
+ for(let v=0;v<=yr+1e-9;v+=st)g+=`<line class="ax" y1="${T}" y2="${H-B}" x1="${n1(X(v*12))}" x2="${n1(X(v*12))}"/><text x="${n1(X(v*12))}" y="${H-9}" text-anchor="middle">${v}</text>`;
+ g+=`<text x="${W-R}" y="${H-1}" text-anchor="end">سنين</text>`;
+ Z7.forEach((z,i)=>{g+=`<path d="${path(i)}" fill="none" stroke="${ZC[i]}" stroke-width="${i==3?2.2:1.2}"${Math.abs(z)==1?' stroke-dasharray="3 3"':''}/>`;if(i!=2&&i!=4)g+=`<text x="${W-R+3}" y="${n1(Y(cv[48][i])+3)}">${z>0?'+':''}${z}</text>`});
+ const P=l.map(v=>n1(X(v.m))+','+n1(Y(vv(k,v))));
+ if(l.length>1)g+=`<polyline class="pl" points="${P.join(' ')}"/>`;
+ l.forEach((v,i)=>{g+=`<circle class="pt" cx="${P[i].split(',')[0]}" cy="${P[i].split(',')[1]}" r="${same(v,cur)?6:4}"/>`});
+ if(T3){const q=n1(X(228));g+=`<line x1="${q}" x2="${q}" y1="${n1(Y(TG.lo))}" y2="${n1(Y(TG.hi))}" stroke="#2e7d9a" stroke-width="6" stroke-linecap="round"/><circle cx="${q}" cy="${n1(Y(TG.t))}" r="6" fill="#2e7d9a"/>`}
+ $('cv').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="منحنى النمو">${g}</svg>`}
+function hist(){const a=lds()[cur.nm];if(!cur.nm||!a||a.s!==cur.s){$('hist').innerHTML='';return}
+ $('hist').innerHTML=`<h2>سجل المتابعة: ${esc(cur.nm)}</h2><div class="tw"><table style="min-width:0"><tr><th>التاريخ</th><th>السن</th><th>كجم</th><th>سم</th></tr>${a.v.slice().sort((x,y)=>x.m-y.m).map((v,i,A)=>{const df=(x,p)=>i?`<br><span class="dl">${x-p>0?'+':''}${(x-p).toFixed(1)}</span>`:'';return `<tr><td>${v.d}</td><td>${Math.floor(v.m/12)}س ${v.m%12}ش</td><td>${v.w}${df(v.w,i&&A[i-1].w)}</td><td>${v.h}${df(v.h,i&&A[i-1].h)}</td></tr>`}).join('')}</table></div>`}
+function save(){
+ const msg=$('svm');cur.nm=$('nm').value.trim();
+ if(!cur.nm){msg.textContent='اكتب اسم أو كود الطفل في الخانة الأولى فوق علشان تحفظ.';return}
+ const a=lds();
+ if(a[cur.nm]&&a[cur.nm].s!==cur.s){msg.textContent='الكود ده مستخدم لطفل تاني، غيّره.';return}
+ const kid=a[cur.nm]||{s:cur.s,v:[]};
+ kid.v=kid.v.filter(v=>!same(v,cur));kid.v.push({d:new Date().toISOString().slice(0,10),m:cur.m,w:cur.w,h:cur.h,hc:cur.hc});kid.fh=cur.fh;kid.mh=cur.mh;
+ a[cur.nm]=kid;
+ msg.textContent=sts(a)?'اتحفظ. أي قياس جديد بنفس الكود هيتضاف على نفس الرسم.':'المتصفح ده مش مسمحلي أحفظ.';
+ kids();tabs();draw();hist()}
+function kids(){const a=lds(),ks=Object.keys(a);
+ $('kids').innerHTML=ks.length?'<h2>الأطفال المحفوظين</h2>'+ks.map(n=>`<div class="kid"><span><b>${esc(n)}</b> <small style="color:var(--mut)">${a[n].s==='boys'?'ولد':'بنت'} - ${a[n].v.length} قياس</small></span><span><button type="button" data-o="${esc(n)}">افتح</button> <button type="button" class="del" data-x="${esc(n)}">حذف</button></span></div>`).join(''):''}
+$('kids').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const a=lds();
+ if(b.dataset.o){const kd=a[b.dataset.o];if(!kd)return;const v=kd.v.reduce((x,y)=>y.m>=x.m?y:x);
+  $('nm').value=b.dataset.o;$(kd.s==='boys'?'sb':'sg').checked=true;$('y').value=Math.floor(v.m/12);$('mo').value=v.m%12;$('w').value=v.w;$('h').value=v.h;$('hc').value=v.hc||'';$('fh').value=kd.fh||'';$('mh').value=kd.mh||'';
+  go({preventDefault(){}})}
+ else if(b.dataset.x){if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد الحذف';return}delete a[b.dataset.x];sts(a);kids()}});
+$('out').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){tab=b.dataset.k;tabs();draw()}});
+$('f').addEventListener('submit',go);
+kids();
+$('cl').addEventListener('click',()=>{$('f').reset();$('out').innerHTML='';$('err').textContent=''});
+
+// ===== مركز الهواري =====
+const VS=['home','growth','cases','case'];
+let CS={},cc=null,sel=0,IMG=null,RPD=null;
+const cu=n=>window.claude&&claude.use?claude.use(n):Promise.resolve(null);
+const IK=['smm','bfm','pbf','vfl','tbw','ecw','ibmr','score'];
+const IM=[['wt','الوزن','كجم',0],['smm','كتلة العضلات الهيكلية (SMM)','كجم',1],['bfm','كتلة الدهون','كجم',-1],['pbf','نسبة الدهون (PBF)','%',-1],['vfl','الدهون الحشوية','مستوى',-1],['tbw','الماء الكلي (TBW)','لتر',0],['ecw','نسبة ECW/TBW','',-1],['ibmr','BMR من InBody','kcal',0],['score','InBody Score','',1]];
+const CM=[IM[0],['bmi','BMI','',0],...IM.slice(1)];
+const cv2=(x,k)=>k==='bmi'?x.w/(x.h/100)**2:gv(x,k);
+function cmpT(c){const l=c.v[c.v.length-1],gd=l.tg?(l.tg<l.w?-1:1):0,rows=[];
+ CM.forEach(([k,n,u,p])=>{const vals=c.v.map(x=>cv2(x,k)),ix=vals.map((v,i)=>v!=null?i:-1).filter(i=>i>=0);if(ix.length<2)return;
+  const pol=(k==='wt'||k==='bmi')?gd:(k==='bfm'||k==='pbf')&&gd>0?0:p;
+  rows.push({n:n+(u?' ('+u+')':''),vals,pol,d:k==='ecw'?3:/vfl|ibmr|score/.test(k)?0:1,tot:vals[ix[ix.length-1]]-vals[ix[0]]})});return rows}
+const dcl=(dl,pol)=>Math.abs(dl)<1e-9||!pol?'':pol*Math.sign(dl)>0?'lv0':'lv3';
+function cmpHTML(c){const rows=cmpT(c);if(!rows.length)return'';
+ return `<h2>مقارنة كل القياسات</h2><div class="tw"><table><tr><th>العنصر</th>${c.v.map(x=>`<th>${x.d.slice(2)}</th>`).join('')}<th>الإجمالي</th></tr>${rows.map(r=>`<tr><td>${r.n}</td>${r.vals.map((v,i)=>{if(v==null)return'<td>-</td>';let p=null;for(let j=i-1;j>=0;j--)if(r.vals[j]!=null){p=r.vals[j];break}const dl=p==null?null:v-p;return `<td>${nf(v,r.d)}${dl==null?'':`<br><span class="dl ${dcl(dl,r.pol)}">${dl>0?'+':''}${nf(dl,r.d)}</span>`}</td>`}).join('')}<td class="me ${dcl(r.tot,r.pol)}">${r.tot>0?'+':''}${nf(r.tot,r.d)}</td></tr>`).join('')}</table></div><p class="note">تحت كل رقم: الفرق عن القياس اللي قبله. الأخضر يعني تحسّن في اتجاه الهدف والأحمر عكسه. العمود الأخير: الفرق من أول قياس لآخر قياس.</p>`}
+function cmpPdf(g,c,y){const rows=cmpT(c);if(!rows.length)return y;const n=c.v.length,ix=n>6?[0,...[1,2,3,4,5].map(i=>n-6+i)]:c.v.map((_,i)=>i),R=PW-70,Wd=PW-140,lw=360,tw=150,cw=(Wd-lw-tw)/ix.length;
+ g.fillStyle='#d9e8e6';g.fillRect(70,y-34,Wd,48);tx(g,'العنصر',R-10,y,22,{b:1});ix.forEach((i,j)=>tx(g,c.v[i].d.slice(2),R-lw-cw*j-cw/2,y,20,{b:1,a:'center',l:1}));tx(g,'الإجمالي',70+tw/2,y,22,{b:1,a:'center'});y+=54;
+ rows.forEach(r=>{g.fillStyle='#f3f7f6';g.fillRect(70,y-34,Wd,48);tx(g,r.n,R-10,y,21,{b:1});ix.forEach((i,j)=>tx(g,r.vals[i]==null?'-':nf(r.vals[i],r.d),R-lw-cw*j-cw/2,y,22,{a:'center',l:1}));
+  tx(g,(r.tot>0?'+':'')+nf(r.tot,r.d),70+tw/2,y,24,{a:'center',b:1,l:1,c:!r.pol||Math.abs(r.tot)<1e-9?'#12292e':r.pol*Math.sign(r.tot)>0?'#1d6b2a':'#9b1c14'});y+=52});return y+20}
+const nf=(x,d=1)=>x==null?'-':Number(x).toFixed(d);
+const gv=(v,k)=>k==='wt'?v.w:(v.inb&&v.inb[k]>0?v.inb[k]:null);
+function show(v){if(!VS.includes(v))v='home';if(v==='case'&&!CS[cc])v='cases';document.querySelectorAll('.v').forEach(e=>e.hidden=e.id!=='v-'+v);if(location.hash.slice(1)!==v)location.hash=v;scrollTo(0,0);if(v==='cases')showList()}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
+const IDB=new Promise((res,rej)=>{try{const r=indexedDB.open('hawary',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const iget=k=>IDB.then(d=>new Promise(res=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res()})).catch(()=>undefined);
+const iset=(k,v)=>IDB.then(d=>new Promise(res=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false)})).catch(()=>false);
+const persist=async()=>{if(!(await iset('cases',CS)))$('cm').textContent='التخزين على الجهاز مش متاح، البيانات مش هتتحفظ.'};
+const od=c=>{const l=c.v[c.v.length-1];return !!(l&&l.fu&&l.fu<new Date().toISOString().slice(0,10))};
+function showList(){const q=($('qs').value||'').trim().toLowerCase(),all=Object.values(CS),ks=all.filter(c=>c.name.toLowerCase().includes(q)).sort((a,b)=>(od(b)-od(a))||b.id.localeCompare(a.id)),n=all.filter(od).length;
+ $('cls').innerHTML=(n?`<div class="sum lv2">متابعات فاتت: ${n} حالة</div>`:'')+(ks.length?ks.map(c=>{const l=c.v[c.v.length-1],f=c.v[0];return `<div class="kid"><span><b>${esc(c.name)}</b> <small style="color:var(--mut)">${c.sx==='boys'?'ذكر':'أنثى'} - ${c.v.length} قياس${l&&c.v.length>1?' - '+((l.w-f.w)>0?'+':'')+(l.w-f.w).toFixed(1)+' كجم':''}</small>${od(c)?' <span class="tag lv3">متابعة فاتت</span>':''}</span><span><button type="button" data-oc="${c.id}">افتح</button> <button type="button" class="del" data-dc="${c.id}">حذف</button></span></div>`}).join(''):'<p class="note">لسه مفيش حالات.</p>')}
+async function newCase(){const n=$('nn').value.trim();if(!n){$('cm').textContent='اكتب اسم أو كود الحالة.';return}$('cm').textContent='';const id=Date.now().toString(36);CS[id]={id,name:n,sx:$('ns').value,fl:{},v:[]};await persist();$('nn').value='';openC(id)}
+function openC(id){cc=id;sel=Math.max(0,CS[id].v.length-1);show('case');renderC()}
+function renderC(){const c=CS[cc];if(!c){show('cases');return}
+ $('ct').textContent=c.name+' - '+(c.sx==='boys'?'ذكر':'أنثى');
+ ['p','c','e'].forEach(k=>$('fl'+k).checked=!!c.fl[k]);
+ const l=c.v[c.v.length-1];if(l){$('cact').value=l.act;$('cst').value=l.st;$('crt').value=l.rt;$('ctg').value=l.tg||''}
+ $('cres').innerHTML=c.v.length?buildRes(c,Math.min(sel,c.v.length-1)):'<p class="note">سجّل أول قياس من النموذج فوق.</p>';drawCh()}
+async function addV(){const c=CS[cc],g=id=>parseFloat($(id).value),y=+$('cy').value||0,mo=+$('cm2').value||0,m=y*12+mo,h=g('ch'),w=g('cw'),E=$('vm');E.textContent='';
+ if(!(w>0)||!(h>0)){E.textContent='اكتب الطول والوزن.';return}
+ if(y<0||mo<0||mo>11||m<1||m>1080){E.textContent='السن لازم يكون من شهر لحد 90 سنة.';return}
+ if(h<40||h>230||w<2||w>300){E.textContent='راجع الطول والوزن.';return}
+ const inb={};IK.forEach(k=>{const x=parseFloat($('ib_'+k).value);if(x>0)inb[k]=x});
+ c.v.push({d:new Date().toISOString().slice(0,10),m,h,w,act:+$('cact').value,st:+$('cst').value,tg:g('ctg')||0,rt:+$('crt').value,fu:$('cfu').value||'',inb,img:IMG});
+ IMG=null;sel=c.v.length-1;await persist();IK.forEach(k=>$('ib_'+k).value='');$('cfu').value='';$('ibf').value='';$('ibp').innerHTML='';renderC();$('vm').textContent='اتسجل القياس.'}
+function analyze(c,i){
+ const v=c.v[i],s=c.sx,m=v.m,a=m/12,h=v.h,w=v.w,hm=h/100,bmi=w/hm/hm,male=s==='boys',fl=c.fl||{},F=[];
+ let bmr;if(a>=18)bmr=10*w+6.25*h-5*a+(male?5:-161);else{const k=a<3?[[60.9,-54],[61,-51]]:a<10?[[22.7,495],[22.5,499]]:[[17.5,651],[12.2,746]],q=k[male?0:1];bmr=q[0]*w+q[1]}
+ const tdee=bmr*(v.act||1.2)*(v.st||1);let ibw,adj=null;
+ if(a>=18){ibw=h>=152.4?(male?50:45.5)+2.3*(h/2.54-60):22*hm*hm;if(bmi>=30||w>1.2*ibw)adj=ibw+.25*(w-ibw)}else ibw=V(0,param(s,'b',m))*hm*hm;
+ let cat,lv;
+ if(a>=19){const q=[[16,'نحافة شديدة',3],[17,'نحافة متوسطة',2],[18.5,'نحافة خفيفة',1],[25,'طبيعي',0],[30,'زيادة وزن',1],[35,'سمنة درجة 1',2],[40,'سمنة درجة 2',3],[999,'سمنة درجة 3',3]].find(x=>bmi<x[0]);cat=q[1];lv=q[2]}
+ else{const z=Zs(bmi,param(s,'b',m)),q=(m<=60?C.b5:C.b19)(z);cat=q[0]+' (WHO، Z='+sg(z)+')';lv=q[1]}
+ if(fl.p)F.push('حمل أو رضاعة: الاحتياجات مختلفة، ومفيش خطة نزول بالسعرات.');
+ if(fl.c)F.push('مرض مزمن أو أدوية: أي خطة غذائية تحتاج إشراف الطبيب المعالج.');
+ if(fl.e)F.push('اضطراب أكل: يحتاج فريق متخصص، ومفيش خطة سعرات هنا.');
+ if(a<18)F.push('أقل من 18 سنة: التقييم بمنحنيات WHO، والخطة مع الطبيب بدون عجز سعرات تلقائي.');
+ if(a>=18&&bmi<16)F.push('BMI أقل من 16: نحافة شديدة تحتاج تقييم طبي قبل أي خطة.');
+ if(a>=18&&bmi>=40)F.push('BMI 40 أو أكتر: يحتاج متابعة طبية.');
+ if(a>=65)F.push('كبير سن: ركّز على الحفاظ على العضلات وتجنب النزول السريع.');
+ const blk=fl.p||fl.c||fl.e||a<18||(a>=18&&bmi<16);let pl=null;
+ if(v.tg>0&&!blk&&Math.abs(v.tg-w)>=.5){const loss=v.tg<w,N=[];let r=v.rt||.5,k=loss?tdee-r*1100:tdee+r*1100;
+  if(loss){const lo=Math.max(bmr,male?1500:1200);if(k<lo){k=lo;r=Math.max((tdee-k)/1100,0);N.push('السعرات اتعدلت للحد الأدنى الآمن.')}}
+  const wk=r>0?Math.abs(w-v.tg)/r:null,tb=v.tg/hm/hm;
+  if(r>.01*w)N.push('المعدل أسرع من حوالي 1% من الوزن في الأسبوع.');
+  if(loss&&tb<18.5)N.push('الوزن المستهدف تحت الـ BMI الطبيعي.');
+  if(!loss&&tb>=25)N.push('الوزن المستهدف فوق الـ BMI الطبيعي.');
+  pl={loss,k,r,wk,N,eta:wk?new Date(Date.now()+wk*6048e5).toISOString().slice(0,10):''}}
+ let pr=null,wl=null;
+ if(a>=18&&!blk){const ref=adj||w,st=v.st||1,lo=st>=1.3?1.5:st>=1.2?1.2:st>=1.1?1:a>=65?1:pl?1.2:.8,hi=st>=1.3?2:st>=1.2?1.5:st>=1.1?1.2:a>=65?1.2:pl?1.6:1,q=a>=65?[25,30]:[30,35];pr={lo,hi,glo:lo*ref,ghi:hi*ref};const w0=Math.max(1.5,q[0]*ref/1000);wl=[w0,Math.max(w0+.3,Math.min(4,q[1]*ref/1000))]}
+ const l=c.v[c.v.length-1],gd=l.tg?(l.tg<l.w?-1:1):0,ib=[];
+ IM.forEach(([k,n,u,p])=>{const q=c.v.filter(x=>gv(x,k)!=null);if(q.length<2)return;const x0=gv(q[0],k),x1=gv(q[q.length-1],k),dl=x1-x0,pol=k==='wt'?gd:(k==='bfm'||k==='pbf')&&gd>0?0:p;ib.push({n:n+(u?' ('+u+')':''),a:x0,b:x1,dl,d:k==='ecw'?3:/vfl|ibmr|score/.test(k)?0:1,g:Math.abs(dl)<1e-9?0:pol*Math.sign(dl)})});
+ let tx='';const q=c.v.filter(x=>gv(x,'smm')!=null&&gv(x,'bfm')!=null);
+ if(q.length>1){const f=q[0],z=q[q.length-1],dw=z.w-f.w,ds=z.inb.smm-f.inb.smm,db=z.inb.bfm-f.inb.bfm;tx=`${dw<0?'نزل':'زاد'} الوزن ${Math.abs(dw).toFixed(1)} كجم: الدهون ${db<0?'نزلت':'زادت'} ${Math.abs(db).toFixed(1)} كجم، والعضلات ${ds<0?'نزلت':'زادت'} ${Math.abs(ds).toFixed(1)} كجم.`+(ds<-1&&dw<0?' فيه فقد عضلات: زوّد البروتين وتمارين المقاومة.':'')}
+ return{bmi,cat,lv,bmr,tdee,ibw,adj,F,pl,blk,ib,tx,pr,wl}}
+function cser(c){const l=c.v[c.v.length-1],S=[{k:'wt',t:'الوزن (كجم)',pts:c.v.map(x=>({x:x.d.slice(5),y:x.w})),ref:l.tg||null}];
+ ['pbf','smm','bfm','vfl','ecw','score'].forEach(k=>{const q=c.v.filter(x=>gv(x,k)!=null);if(q.length){const m=IM.find(z=>z[0]===k);S.push({k,t:m[1]+(m[2]?' ('+m[2]+')':''),pts:q.map(x=>({x:x.d.slice(5),y:gv(x,k)}))})}});return S}
+function buildRes(c,i){const r=analyze(c,i),v=c.v[i],S=cser(c);
+ let H=`<h2>نتيجة قياس ${v.d} (${Math.floor(v.m/12)} سنة ${v.m%12} شهر)</h2><div class="sum lv${r.lv}">BMI ${nf(r.bmi)} - ${r.cat}</div><div class="tw"><table style="min-width:0"><tr><td>BMR (${v.m>=216?'Mifflin-St Jeor':'Schofield'})</td><td class="me">${nf(r.bmr,0)} kcal</td></tr>${v.inb&&v.inb.ibmr?`<tr><td>BMR من InBody</td><td class="me">${nf(v.inb.ibmr,0)} kcal</td></tr>`:''}<tr><td>TDEE (النشاط × عامل الضغط)</td><td class="me">${nf(r.tdee,0)} kcal</td></tr><tr><td>الوزن المثالي (Ideal)</td><td class="me">${nf(r.ibw)} كجم</td></tr><tr><td>الوزن المعدّل (Adjusted)</td><td class="me">${r.adj?nf(r.adj)+' كجم':'مش مطلوب'}</td></tr>${r.pr?`<tr><td>البروتين المستهدف</td><td class="me">${nf(r.pr.glo,0)}-${nf(r.pr.ghi,0)} جم/يوم</td></tr><tr><td>المياه</td><td class="me">${nf(r.wl[0])}-${nf(r.wl[1])} لتر/يوم</td></tr>`:''}</table></div>${v.fu?`<p class="note">موعد المتابعة الجاية: ${v.fu}</p>`:''}`;
+ if(r.pl){const p=r.pl;H+=`<div class="hw"><b>${p.loss?'خطة النزول':'خطة الزيادة'}:</b> ${nf(p.k,0)} سعر/يوم${p.r>0?`، المعدل المتوقع ${nf(p.r,2)} كجم/أسبوع، والوصول للهدف ${v.tg} كجم بعد حوالي ${nf(p.wk,0)} أسبوع (${p.eta})`:''}${p.N.map(x=>'<br>• '+x).join('')}</div>`}
+ else if(v.tg>0&&r.blk)H+='<div class="hw">الخطة مش بتتحسب للحالة دي، راجع التنبيهات.</div>';
+ if(r.F.length)H+=`<div class="sum lv3" style="margin-top:12px">تنبيهات:<ul>${r.F.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ H+=cmpHTML(c)+(r.tx?`<p class="note" style="font-size:14px;color:var(--ink)">${r.tx}</p>`:'');
+ H+=`<h2>الرسوم البيانية</h2><div class="cg">${S.map(s=>`<canvas data-k="${s.k}" width="700" height="360" role="img" aria-label="${s.t}"></canvas>`).join('')}</div><h2>القياسات المسجلة</h2>`+c.v.map((x,j)=>`<div class="kid"><span>${x.d} - ${Math.floor(x.m/12)}س ${x.m%12}ش - ${x.w} كجم - ${x.h} سم</span><span><button type="button" data-sv="${j}">عرض</button> <button type="button" class="del" data-dv="${j}">حذف</button></span></div>`).join('')+'<button type="button" class="go" id="rp" style="width:100%;margin-top:12px">إنشاء تقرير PDF للمريض</button><div id="rpv"></div>';
+ return H}
+function thm(){const s=getComputedStyle(document.documentElement),f=k=>s.getPropertyValue(k).trim();return{bg:f('--surf'),ink:f('--ink'),mut:f('--mut'),line:f('--line'),acc:f('--acc')}}
+function ln(g,x0,y0,W,H,title,pts,th,fs,ref){
+ g.save();g.translate(x0,y0);g.fillStyle=th.bg;g.fillRect(0,0,W,H);g.direction='rtl';g.textAlign='right';g.fillStyle=th.ink;g.font=`700 ${fs}px sans-serif`;g.fillText(title,W-fs*.6,fs*1.5);
+ const L=fs*3,R=fs,T=fs*2.8,B=fs*2.4,vs=pts.map(p=>p.y).concat(ref?[ref]:[]);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi-lo<1e-9){lo-=1;hi+=1}const pd=(hi-lo)*.15;lo-=pd;hi+=pd;
+ const X=i=>L+(pts.length>1?i/(pts.length-1):.5)*(W-L-R),Y=v=>H-B-(v-lo)/(hi-lo)*(H-T-B);
+ g.strokeStyle=th.line;g.fillStyle=th.mut;g.font=`${fs*.8}px sans-serif`;g.textAlign='right';g.lineWidth=1;g.direction='ltr';
+ for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3;g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.fillText(v.toFixed(hi-lo>20?0:hi-lo>2?1:2),L-4,Y(v)+fs*.3)}
+ if(ref){g.setLineDash([6,5]);g.strokeStyle=th.acc;g.lineWidth=2;g.beginPath();g.moveTo(L,Y(ref));g.lineTo(W-R,Y(ref));g.stroke();g.setLineDash([]);g.fillStyle=th.acc;g.textAlign='left';g.fillText('الهدف',L+4,Y(ref)-6)}
+ g.strokeStyle=th.ink;g.lineWidth=fs*.14;g.beginPath();pts.forEach((p,i)=>{i?g.lineTo(X(i),Y(p.y)):g.moveTo(X(i),Y(p.y))});g.stroke();
+ g.textAlign='center';pts.forEach((p,i)=>{g.fillStyle=th.ink;g.beginPath();g.arc(X(i),Y(p.y),fs*.32,0,7);g.fill();g.fillText(p.y.toFixed(1),X(i),Y(p.y)-fs*.6);g.fillStyle=th.mut;g.fillText(p.x,X(i),H-B+fs*1.3)});
+ g.restore()}
+function drawCh(){const c=CS[cc];if(!c||!c.v.length)return;const th=thm(),S=cser(c);document.querySelectorAll('canvas[data-k]').forEach(cv=>{const s=S.find(x=>x.k===cv.dataset.k);if(s)ln(cv.getContext('2d'),0,0,700,360,s.t,s.pts,th,20,s.ref)})}
+// ---- InBody photo ----
+async function shrink(f){const b=await createImageBitmap(f),mk=(mx,q)=>{const s=Math.min(1,mx/Math.max(b.width,b.height)),cv=document.createElement('canvas');cv.width=Math.round(b.width*s);cv.height=Math.round(b.height*s);cv.getContext('2d').drawImage(b,0,0,cv.width,cv.height);return new Promise(r=>cv.toBlob(r,'image/jpeg',q))},rd=bl=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(bl)}),big=await mk(2000,.88),sm=await mk(1100,.72);return{bl:big,url:await rd(sm)}}
+const PR='هذه صورة ورقة نتيجة جهاز InBody (قد تكون بالإنجليزي أو العربي). اقرأ الأرقام المكتوبة فقط وأرجع JSON فقط بدون أي شرح، بالمفاتيح: smm (Skeletal Muscle Mass كتلة العضلات الهيكلية كجم)، bfm (Body Fat Mass كتلة الدهون كجم)، pbf (Percent Body Fat نسبة الدهون %)، vfl (Visceral Fat Level مستوى الدهون الحشوية)، tbw (Total Body Water الماء الكلي لتر)، ecw (ECW/TBW نسبة الماء خارج الخلايا)، ibmr (Basal Metabolic Rate معدل الأيض الأساسي kcal)، score (InBody Score)، wt (Weight الوزن كجم)، ht (Height الطول سم). كل قيمة رقم فقط. استخدم null لأي قيمة غير ظاهرة بوضوح ولا تخمّن.';
+const NOIMG='قراءة صورة الـ InBody تلقائيا مش متاحة في النسخة دي.',BADIMG='مقدرتش أطلع أرقام من الصورة. صوّر الورقة أقرب وبإضاءة أوضح.';
+const IBE={not_granted:'لازم تسمح للأبلكيشن يستخدم Claude لما تظهر نافذة الموافقة، وجرّب تاني.',images_unavailable:NOIMG,not_declared:NOIMG,image_rejected:'الصورة اترفضت. جرّب صورة JPG أوضح.',rate_limited:'استنى شوية وجرّب تاني.',invalid_json:BADIMG,empty_completion:BADIMG,refused:BADIMG};
+async function readIB(){const f=$('ibf').files[0],E=$('vm');if(!f){E.textContent='اختار صورة الـ InBody الأول.';return}
+ E.textContent='بقرأ الصورة... ممكن ياخد لحد دقيقة، وهيطلب موافقتك أول مرة.';
+ let o;try{o=await shrink(f)}catch(e){E.textContent='معرفتش أفتح الصورة. جرّب صورة JPG أو PNG.';return}
+ IMG=o.url;$('ibp').innerHTML=`<img src="${o.url}" alt="InBody" style="max-width:100%;border-radius:10px;margin-top:8px">`;
+ let sm=null;try{sm=await cu('sample')}catch(e){}
+ if(!sm){E.textContent=NOIMG+' اكتب الأرقام يدوي والصورة هتتحفظ.';return}
+ try{const j=await sm.json(PR,{images:[o.bl]});let n=0;IK.forEach(k=>{if(j&&j[k]>0){$('ib_'+k).value=j[k];n++}});
+  if(j&&j.wt>0&&!$('cw').value)$('cw').value=j.wt;if(j&&j.ht>0&&!$('ch').value)$('ch').value=j.ht;
+  E.textContent=n?`اتقرا ${n} رقم. راجعهم وصححهم قبل الحفظ.`:'مقدرتش ألاقي أرقام واضحة في الصورة. صوّر الورقة أقرب وبإضاءة أوضح، أو اكتب الأرقام.'}
+ catch(e){E.textContent=(IBE[e&&e.code]||'حصلت مشكلة في القراءة'+(e&&e.code?' ('+e.code+')':'')+'.')+' تقدر تكتب الأرقام يدوي.'}}
+// ---- PDF report ----
+const PW=1240,PH=1754;
+const tx=(g,s,x,y,sz,o={})=>{g.font=`${o.b?700:400} ${sz}px sans-serif`;g.fillStyle=o.c||'#12292e';g.direction=o.l?'ltr':'rtl';g.textAlign=o.a||'right';g.fillText(s,x,y)};
+function para(g,s,x,y,w,sz,lh,c){g.font=`400 ${sz}px sans-serif`;g.direction='rtl';let l='';for(const wd of s.split(' ')){const t=l?l+' '+wd:wd;if(g.measureText(t).width>w&&l){tx(g,l,x,y,sz,{c});y+=lh;l=wd}else l=t}tx(g,l,x,y,sz,{c});return y+lh}
+function pg(t){const c=document.createElement('canvas');c.width=PW;c.height=PH;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,PW,PH);g.fillStyle='#0b6e6e';g.fillRect(0,0,PW,150);tx(g,'مركز الهواري للعلاج الطبيعي والتغذية العلاجية',PW/2,78,46,{b:1,c:'#fff',a:'center'});tx(g,t,PW/2,125,28,{c:'#cdeeee',a:'center'});return[c,g]}
+function ins(r,v){const p=r.pl,L=[];
+ if(p&&p.loss)L.push(`التزم بحوالي ${nf(p.k,0)} سعر في اليوم، موزعة على 3 وجبات رئيسية وسناك صحي.`,'ضع بروتين في كل وجبة (دجاج، سمك، لحوم قليلة الدهن، بيض، لبن وزبادي، بقوليات) للحفاظ على العضلات.','املأ نصف طبقك خضار وسلطة، وقلل السكريات والعصائر والمشروبات الغازية والمقليات والمخبوزات.',`المتوقع نزول حوالي ${nf(p.r,2)} كجم في الأسبوع، والنزول الأسرع من كده مش مطلوب.`);
+ else if(p)L.push(`ركّز على حوالي ${nf(p.k,0)} سعر في اليوم، على 5 إلى 6 وجبات صغيرة متكررة.`,'أضف سناك مفيد وعالي السعرات (مكسرات، تمر، زبادي أو لبن كامل الدسم، زبدة فول سوداني) وبروتين في كل وجبة.','اشرب المياه بين الوجبات مش قبلها مباشرة، وقلل الحلويات والمشروبات الغازية.',`المتوقع زيادة حوالي ${nf(p.r,2)} كجم في الأسبوع.`);
+ else L.push('التزم بنظام غذائي متوازن: خضار وفاكهة وبروتين وحبوب كاملة، وقلل السكريات والمقليات.');
+ if(r.pr)L.push(`البروتين المستهدف حوالي ${nf(r.pr.glo,0)} إلى ${nf(r.pr.ghi,0)} جرام في اليوم، موزعة على الوجبات.`);
+ L.push(r.wl?`اشرب حوالي ${nf(r.wl[0])} إلى ${nf(r.wl[1])} لتر مياه في اليوم، إلا لو الطبيب حدد لك كمية تانية.`:'اشرب مياه كفاية خلال اليوم إلا لو الطبيب حدد لك كمية تانية.','نام من 7 إلى 8 ساعات يوميا.','مارس المشي 30 دقيقة في معظم أيام الأسبوع، وتمارين المقاومة 2 إلى 3 مرات في الأسبوع حسب تعليمات الأخصائي.','قِس وزنك مرة في الأسبوع في نفس الوقت وبنفس الظروف وسجّله.',(v.fu?'موعد المتابعة الجاية: '+v.fu+'، أو أسرع':'المتابعة بعد 2 إلى 4 أسابيع، أو أسرع')+' لو حصل دوخة أو إرهاق شديد أو أعراض جديدة.','التعليمات دي عامة، وبتتعدل حسب تقييم الأخصائي والطبيب.');return L}
+async function report(){const c=CS[cc],i=Math.min(sel,c.v.length-1),r=analyze(c,i),v=c.v[i],S=cser(c),P=[],th={bg:'#fff',ink:'#12292e',mut:'#587176',line:'#d3dedc',acc:'#0b6e6e'},R=PW-70,Wd=PW-140;
+ let[a,g]=pg('تقرير متابعة الحالة');P.push(a);let y=230;
+ tx(g,'الاسم: '+c.name,R,y,36,{b:1});tx(g,`${c.sx==='boys'?'ذكر':'أنثى'} - ${Math.floor(v.m/12)} سنة ${v.m%12} شهر`,70,y,30,{a:'left',c:'#587176'});y+=54;
+ tx(g,`الطول ${v.h} سم - الوزن ${v.w} كجم - التاريخ ${v.d}`,R,y,30,{c:'#587176'});y+=62;
+ [['BMI',nf(r.bmi)+' - '+r.cat],['BMR',nf(r.bmr,0)+' kcal'],['TDEE',nf(r.tdee,0)+' kcal'],['الوزن المثالي',nf(r.ibw)+' كجم'],...(r.adj?[['الوزن المعدّل',nf(r.adj)+' كجم']]:[]),...(r.pr?[['البروتين المستهدف',`${nf(r.pr.glo,0)} إلى ${nf(r.pr.ghi,0)} جم/يوم`],['المياه',`${nf(r.wl[0])} إلى ${nf(r.wl[1])} لتر/يوم`]]:[])].forEach(x=>{g.fillStyle='#eef3f2';g.fillRect(70,y-36,Wd,54);tx(g,x[0],R-12,y,30,{b:1});tx(g,x[1],90,y,30,{a:'left'});y+=62});
+ if(r.pl){const p=r.pl;y=para(g,`${p.loss?'خطة النزول':'خطة الزيادة'}: ${nf(p.k,0)} سعر في اليوم${p.r>0?`، المعدل المتوقع ${nf(p.r,2)} كجم في الأسبوع، والوصول للهدف ${v.tg} كجم بعد حوالي ${nf(p.wk,0)} أسبوع`:''}.`,R,y+12,Wd,30,44,'#0b6e6e')}
+ if(v.fu)y=para(g,'موعد المتابعة الجاية: '+v.fu,R,y+6,Wd,30,44,'#12292e');
+ r.F.forEach(x=>{y=para(g,'• '+x,R,y+4,Wd,26,38,'#9b1c14')});
+ ln(g,70,y+16,Wd,Math.max(320,Math.min(560,PH-y-120)),S[0].t,S[0].pts,th,26,S[0].ref);
+ if(cmpT(c).length||S.length>1){[a,g]=pg('مقارنة القياسات والمتابعة');P.push(a);y=230;
+  y=cmpPdf(g,c,y);if(r.tx)y=para(g,r.tx,R,y,Wd,26,38,'#12292e');
+  S.slice(1,5).forEach((s,j)=>ln(g,70+(j%2)*((Wd+30)/2),y+30+Math.floor(j/2)*400,(Wd-30)/2,380,s.t,s.pts,th,22,s.ref))}
+ [a,g]=pg('تعليمات للمريض');P.push(a);y=240;ins(r,v).forEach((x,j)=>{y=para(g,`${j+1}. ${x}`,R,y,Wd,32,48,'#12292e')+14});
+ RPD=P;$('rpv').innerHTML='<button type="button" class="go" id="rps" style="width:100%;margin-top:10px">حفظ التقرير PDF</button><p id="rpm" class="note"></p>'+P.map(x=>`<img src="${x.toDataURL('image/jpeg',.7)}" alt="صفحة من التقرير" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:10px">`).join('');
+ $('rps').onclick=()=>savePdf();$('rpv').scrollIntoView({behavior:'smooth'})}
+async function mkpdf(cv){const im=[];for(const c of cv){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));im.push(new Uint8Array(await b.arrayBuffer()))}
+ const en=new TextEncoder(),parts=[],off=[];let len=0;const push=x=>{const u=typeof x==='string'?en.encode(x):x;parts.push(u);len+=u.length},n=im.length,tot=3+n*3;
+ push('%PDF-1.4\n');const ob=(i,b)=>{off[i]=len;push(`${i} 0 obj\n${b}\nendobj\n`)};
+ ob(1,'<</Type/Catalog/Pages 2 0 R>>');ob(2,`<</Type/Pages/Count ${n}/Kids[${im.map((_,i)=>(3+i*3)+' 0 R').join(' ')}]>>`);
+ im.forEach((u,i)=>{const p=3+i*3,cs=`q 595 0 0 842 0 0 cm /I${i} Do Q`;ob(p,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I${i} ${p+2} 0 R>>>>/Contents ${p+1} 0 R>>`);ob(p+1,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`);
+  off[p+2]=len;push(`${p+2} 0 obj\n<</Type/XObject/Subtype/Image/Width ${PW}/Height ${PH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${u.length}>>\nstream\n`);push(u);push('\nendstream\nendobj\n')});
+ const xr=len;push(`xref\n0 ${tot}\n0000000000 65535 f \n`+off.slice(1,tot).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${tot}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'})}
+async function saveFile(name,blob){const d=await cu('downloads');if(d){await d.save({filename:name,data:blob});return}
+ const f=new File([blob],name,{type:blob.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});return}catch(e){if(e&&e.name==='AbortError')throw e}}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function savePdf(m='rpm',fn){const E=$(m);try{await saveFile((fn||'report')+'-'+new Date().toISOString().slice(0,10)+'.pdf',await mkpdf(RPD));E.textContent='اتحفظ الملف على الجهاز.'}catch(e){E.textContent='الحفظ اتلغى أو معملش.'}}
+// ---- events ----
+$('ibg').innerHTML=IM.slice(1).map(m=>`<div><label class="l" for="ib_${m[0]}">${m[1]}${m[2]?' ('+m[2]+')':''}</label><input type="number" id="ib_${m[0]}" step="any" inputmode="decimal"></div>`).join('');
+$('nf').addEventListener('submit',e=>{e.preventDefault();newCase()});
+$('vf').addEventListener('submit',e=>{e.preventDefault();addV()});
+$('ibr').addEventListener('click',readIB);
+$('ibf').addEventListener('change',()=>{if($('ibf').files[0])readIB()});
+$('qs').addEventListener('input',showList);
+['p','c','e'].forEach(k=>$('fl'+k).addEventListener('change',async()=>{const c=CS[cc];c.fl[k]=$('fl'+k).checked;await persist();renderC()}));
+$('v-cases').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.oc)openC(b.dataset.oc);
+ else if(b.dataset.dc){if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد الحذف';return}delete CS[b.dataset.dc];await persist();showList()}
+ else if(b.id==='bx'){try{await saveFile('hawary-backup-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify(CS)],{type:'application/json'}));$('cm').textContent='اتحفظت النسخة.'}catch(x){$('cm').textContent='الحفظ اتلغى.'}}
+ else if(b.id==='bi')$('bf').click()});
+$('bf').addEventListener('change',async()=>{const f=$('bf').files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||typeof o!=='object'||Array.isArray(o))throw 0;let n=0;for(const k in o){const c=o[k];if(c&&c.id&&c.name&&Array.isArray(c.v)){CS[k]=c;n++}}await persist();showList();$('cm').textContent='اتسترجع '+n+' حالة.'}catch(x){$('cm').textContent='الملف مش نسخة صحيحة.'}$('bf').value=''});
+$('v-case').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const c=CS[cc];
+ if(b.dataset.sv){sel=+b.dataset.sv;renderC()}
+ else if(b.dataset.dv){if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد الحذف';return}c.v.splice(+b.dataset.dv,1);sel=Math.max(0,c.v.length-1);await persist();renderC()}
+ else if(b.id==='rp')report()});
+// ---- PIN ----
+let PINH=null,hid=0;
+const sha=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hw:'+x)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const lockUp=()=>{if(PINH){$('lock').hidden=false;$('lkp').value='';$('lkm').textContent=''}};
+const pinUi=()=>{$('pins').textContent=PINH?'مفعّل (بيتقفل بعد دقيقة برا الأبلكيشن)':'غير مفعّل'};
+$('lkb').addEventListener('click',async()=>{try{if(await sha($('lkp').value)===PINH)$('lock').hidden=true;else $('lkm').textContent='الكود غلط.'}catch(e){$('lkm').textContent='مش قادر أتحقق من الكود.'}});
+$('lkp').addEventListener('keydown',e=>{if(e.key==='Enter')$('lkb').click()});
+$('pinb').addEventListener('click',()=>{$('pf').hidden=!$('pf').hidden});
+$('pf').addEventListener('submit',async e=>{e.preventDefault();const p=$('pn').value;if(!/^\d{4,8}$/.test(p)){$('pm').textContent='الكود لازم يكون من 4 إلى 8 أرقام.';return}try{PINH=await sha(p);await iset('pin',PINH);$('pn').value='';pinUi();$('pm').textContent='اتفعّل القفل.'}catch(x){PINH=null;$('pm').textContent='مقدرتش أفعّل القفل على المتصفح ده.'}});
+$('pd').addEventListener('click',async()=>{PINH=null;await iset('pin','');pinUi();$('pm').textContent='اتلغى القفل.'});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(PINH&&Date.now()-hid>6e4)lockUp()});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+Promise.all([iget('cases'),iget('pin')]).then(([o,p])=>{if(o&&typeof o==='object')CS=o;PINH=p||null;pinUi();lockUp();show(location.hash.slice(1)==='growth'?'growth':location.hash.slice(1)==='cases'?'cases':'home')});
+
+
+// ---- طول الوالدين ----
+const rul=z=>`<div class="ruler"><i style="left:${(Math.max(-4,Math.min(4,z))+4)/8*100}%"></i></div><div class="ticks">${[[-3,12.5],[-2,25],[0,50],[2,75],[3,87.5]].map(a=>`<span style="left:${a[1]}%">${a[0]>0?'+':''}${a[0]}</span>`).join('')}</div>`;
+function tgMsg(hz,tz,m){const d=hz-tz,a=Math.abs(d).toFixed(1);let t,lv;
+ if(Math.abs(d)<=1.5){t='طول الطفل الحالي متسق مع الطول الوراثي المتوقع (فرق '+a+' SD).';lv=0}
+ else if(d<0){t='طول الطفل الحالي أقل من المتوقع وراثيا بفرق '+a+' SD، فيستاهل تقييم أسباب تانية (تغذية، أمراض مزمنة، هرمونات، تأخر بلوغ) وتكرار القياس.';lv=d<-2.5?2:1}
+ else{t='طول الطفل الحالي أعلى من المتوقع وراثيا بفرق '+a+' SD، ولو الفرق كبير مع علامات بلوغ مبكر فيستاهل تقييم.';lv=1}
+ if(m<24)t+=' تحت سنتين الطول بيتأثر بعوامل الحمل والتغذية، فالمقارنة تقريبية.';return[t,lv]}
+// ---- تقرير الأطفال ----
+const ZC2=['#1d6b2a','#7a5b00','#9b4300','#9b1c14'];
+function gch(g,x0,y0,W,H,k0,th){const T3=k0==='t',k=T3?'h':k0;
+ const l=pts().filter(v=>ok(k,v)),s=cur.s;if(!l.length)return;
+ const mx=Math.max(...l.map(v=>v.m)),xm=T3?228:Math.min(TT[k][1],[24,60,120,228].find(a=>a>=mx+6)||228),fs=22,cv=[];
+ for(let i=0;i<=48;i++){const p=param(s,k,xm*i/48);cv.push(Z7.map(z=>V(z,p)))}
+ const pv=l.map(v=>vv(k,v)).concat(T3?[TG.lo,TG.hi]:[]),lo0=Math.min(...cv.map(r=>r[0]),...pv),hi0=Math.max(...cv.map(r=>r[6]),...pv),pd=(hi0-lo0)*.04,lo=lo0-pd,hi=hi0+pd,L=fs*3,R=fs*2,T=fs*2.8,B=fs*2.6;
+ const X=m=>L+m/xm*(W-L-R),Y=v=>H-B-(v-lo)/(hi-lo)*(H-T-B);
+ g.save();g.translate(x0,y0);g.fillStyle=th.bg;g.fillRect(0,0,W,H);
+ g.direction='rtl';g.textAlign='right';g.fillStyle=th.ink;g.font=`700 ${fs}px sans-serif`;g.fillText(T3?'الطول المتوقع (سم) مقابل العمر':TT[k][0]+(k==='b'?'':k==='w'?' (كجم)':' (سم)')+' مقابل العمر',W-fs*.6,fs*1.5);
+ g.fillStyle='rgba(125,195,131,.28)';g.beginPath();cv.forEach((r,j)=>g[j?'lineTo':'moveTo'](X(xm*j/48),Y(r[1])));for(let j=48;j>=0;j--)g.lineTo(X(xm*j/48),Y(cv[j][5]));g.fill();
+ g.direction='ltr';g.textAlign='right';g.strokeStyle=th.line;g.lineWidth=1;g.font=`${fs*.8}px sans-serif`;g.fillStyle=th.mut;
+ for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4;g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.fillText(v.toFixed(hi-lo>25?0:1),L-4,Y(v)+fs*.3)}
+ const yr=xm/12,st=yr<=2?.5:yr<=5?1:yr<=10?2:3;g.textAlign='center';for(let v=0;v<=yr+1e-9;v+=st)g.fillText(String(v),X(v*12),H-B+fs*1.2);
+ g.direction='rtl';g.fillText('العمر (سنوات)',W/2,H-4);g.direction='ltr';
+ Z7.forEach((z,i)=>{g.strokeStyle=ZC[i];g.lineWidth=i==3?3:1.6;g.setLineDash(Math.abs(z)==1?[6,5]:[]);g.beginPath();cv.forEach((r,j)=>g[j?'lineTo':'moveTo'](X(xm*j/48),Y(r[i])));g.stroke();if(i!=2&&i!=4){g.fillStyle=ZC[i];g.textAlign='left';g.fillText((z>0?'+':'')+z,X(xm)+4,Y(cv[48][i])+fs*.3)}});g.setLineDash([]);
+ g.strokeStyle=th.ink;g.lineWidth=2.5;if(l.length>1){g.beginPath();l.forEach((v,i)=>g[i?'lineTo':'moveTo'](X(v.m),Y(vv(k,v))));g.stroke()}
+ g.fillStyle=th.ink;l.forEach(v=>{g.beginPath();g.arc(X(v.m),Y(vv(k,v)),same(v,cur)?9:6,0,7);g.fill()});
+ if(T3){g.strokeStyle='#2e7d9a';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(X(228),Y(TG.lo));g.lineTo(X(228),Y(TG.hi));g.stroke();g.fillStyle='#2e7d9a';g.beginPath();g.arc(X(228),Y(TG.t),9,0,7);g.fill()}
+ g.restore()}
+async function greport(){
+ const v=cur,s=v.s,th={bg:'#fff',ink:'#12292e',mut:'#587176',line:'#d3dedc',acc:'#0b6e6e'},R=PW-70,Wd=PW-140,P=[],today=new Date().toISOString().slice(0,10);
+ let[a,g]=pg('تقرير نمو الطفل (معايير WHO)');P.push(a);let y=230;
+ tx(g,'الاسم أو الكود: '+(v.nm||'-'),R,y,36,{b:1});tx(g,`${s==='boys'?'ولد':'بنت'} - ${Math.floor(v.m/12)} سنة ${v.m%12} شهر`,70,y,30,{a:'left',c:'#587176'});y+=54;
+ tx(g,`الوزن ${nf(v.w,2)} كجم - الطول ${nf(v.h)} سم${v.hc?' - محيط الرأس '+nf(v.hc)+' سم':''} - التاريخ ${today}`,R,y,28,{c:'#587176'});y+=66;
+ const HD=(cols,yy)=>{g.fillStyle='#d9e8e6';g.fillRect(70,yy-38,Wd,54);cols.forEach(c=>tx(g,c[0],c[1],yy,25,{b:1,a:c[2]||'right'}))};
+ HD([['المؤشر',R-10],['القياس',860],['Z-score',690],['المئيني',540],['التصنيف',90,'left']],y);y+=62;
+ GR.forEach(i=>{g.fillStyle='#f3f7f6';g.fillRect(70,y-38,Wd,54);tx(g,i.name,R-10,y,26,{b:1});tx(g,nf(i.val,i.t==='w'||i.t==='f'?2:1)+(i.unit?' '+i.unit:''),860,y,26,{l:1});tx(g,sg(i.z),690,y,26,{l:1});tx(g,pc(i.z),540,y,24);tx(g,i.c[0],90,y,24,{a:'left',b:1,c:ZC2[i.c[1]]});y+=62});
+ const bad=GR.filter(i=>i.c[1]>0);y+=8;
+ y=para(g,bad.length?'ملاحظات: '+bad.map(i=>i.name+' - '+i.c[0]).join('، ')+'.':'كل القياسات داخل الحدود الطبيعية.',R,y,Wd,30,44,bad.length?'#9b4300':'#1d6b2a')+14;
+ tx(g,'القياسات المناسبة لنفس السن والجنس',R,y,32,{b:1});y+=64;
+ HD([['المؤشر',R-10],['أقل حد (-2)',830],['المتوسط',640],['أعلى حد (+2)',450],['الطفل',250]],y);y+=62;
+ GR.filter(i=>'whbc'.includes(i.t)).forEach(i=>{g.fillStyle='#f3f7f6';g.fillRect(70,y-38,Wd,54);tx(g,i.name.replace(' مقابل العمر','')+(i.unit?' ('+i.unit+')':''),R-10,y,25,{b:1});[[V(-2,i.p),830],[V(0,i.p),640],[V(2,i.p),450],[i.val,250]].forEach((q,j)=>tx(g,nf(q[0]),q[1],y,26,{l:1,b:j==3}));y+=62});
+ if(GW)y=para(g,`الوزن المناسب لطول ${nf(v.h)} سم: من ${nf(GW[0])} لـ ${nf(GW[1])} كجم (المتوسط ${nf(GW[2])} كجم).`,R,y+10,Wd,28,42,'#0b6e6e');
+ [a,g]=pg('منحنيات النمو والتوصيات');P.push(a);y=230;
+ ['h','w','b','c'].filter(k=>pts().some(x=>ok(k,x))).forEach((k,j)=>gch(g,70+(j%2)*((Wd+30)/2),y+Math.floor(j/2)*470,(Wd-30)/2,440,k,th));
+ y+=2*470+20;tx(g,'توصيات عامة للأهل',R,y,32,{b:1});y+=56;
+ ['تابع طول ووزن الطفل بانتظام: كل 3 شهور تقريبا تحت سنتين، ثم كل 6 شهور.','غذاء متوازن ومتنوع (بروتين وخضار وفاكهة وحبوب)، وتقليل السكريات والمشروبات المحلاة والمقليات.','نشاط بدني يومي ونوم كفاية حسب السن.',bad.length?'القياسات اللي خارج الحدود الطبيعية محتاجة تقييم الطبيب أو أخصائي التغذية. والمهم هو اتجاه القياسات مع الوقت مش قياس واحد.':'استمر على نفس النمط، وراجع الطبيب لو حصل تغيير مفاجئ في الشهية أو الوزن أو الطول.'].forEach(x=>{y=para(g,'• '+x,R,y,Wd,28,42,'#12292e')+8});
+ tx(g,'تقرير استرشادي مبني على قيم مرجعية تقريبية من WHO، ولا يغني عن تقييم الطبيب.',PW/2,PH-50,22,{a:'center',c:'#587176'});
+ if(TG){[a,g]=pg('الطول الوراثي المتوقع (طول الوالدين)');P.push(a);y=230;
+  [['الأب',TG.fh,TG.fz],['الأم',TG.mh,TG.mz]].filter(x=>x[1]>0).forEach(x=>{g.fillStyle='#f3f7f6';g.fillRect(70,y-38,Wd,54);tx(g,`${x[0]}: ${nf(x[1])} سم`,R-10,y,28,{b:1});tx(g,`Z ${sg(x[2])} - المئيني ${pc(x[2])}`,90,y,26,{a:'left'});y+=62});
+  if(TG.t){y=para(g,`الطول الوراثي المتوقع للطفل: ${nf(TG.t)} سم (المدى من ${nf(TG.lo)} إلى ${nf(TG.hi)}). ولو فضل على نفس منحنى طوله الحالي: حوالي ${nf(TG.pred)} سم.`,R,y+10,Wd,30,44,'#0b6e6e');y=para(g,TG.msg,R,y,Wd,28,42,ZC2[TG.lv]);gch(g,70,y+10,Wd,720,'t',th)}
+  tx(g,'الطول المتوقع تقدير إحصائي (معادلة Tanner) وليس تنبؤا فرديا، والمرجع طول البالغين عند 19 سنة من WHO.',PW/2,PH-50,22,{a:'center',c:'#587176'})}
+ RPD=P;$('gpv').innerHTML='<button type="button" class="go" id="gps" style="width:100%;margin-top:10px">حفظ التقرير PDF</button><p id="gpm" class="note"></p>'+P.map(x=>`<img src="${x.toDataURL('image/jpeg',.7)}" alt="صفحة من التقرير" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:10px">`).join('');
+ $('gps').onclick=()=>savePdf('gpm','child-growth');$('gpv').scrollIntoView({behavior:'smooth'})}
+
+</script>
+</body>
+</html>
